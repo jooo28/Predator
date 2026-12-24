@@ -1,4 +1,4 @@
-# PREDATOR: ECHOES OF GOTHAM (built on Decodify)
+# PREDATOR: ECHOES OF GOTHAM
 
 _The night remembers. The darkness reveals._
 
