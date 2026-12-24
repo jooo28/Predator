@@ -2,5 +2,4 @@ dist
 node_modules
 test-results
 playwright-report
-docs/starter
 package-lock.json

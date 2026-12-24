@@ -300,7 +300,7 @@ export class StoryScene extends Phaser.Scene {
           h(
             'p',
             null,
-            'Set in League Gothic and Spectral, both under the SIL Open Font Licence. Made with Phaser. Built on Decodify.',
+            'Set in League Gothic and Spectral, both under the SIL Open Font Licence. Made with Phaser.',
           ),
           h(
             'div',

@@ -171,7 +171,10 @@ export const ROUTES: Record<string, Route> = {
       b.go(99);
       b.go(100.2);
       b.swing(112.6, { dbl: true, y: 13 });
+      // Landing can end in a step back. Face the guard again, or his lantern
+      // finds a turned back whenever his beat brings him this way.
       b.auto(true);
+      b.face(1);
       b.wait(2500);
       b.go(121);
       b.auto(false);

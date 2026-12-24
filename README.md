@@ -1,23 +1,15 @@
-# PREDATOR: ECHOES OF GOTHAM (built on Decodify)
+# PREDATOR: ECHOES OF GOTHAM
 
 _The night remembers. The darkness reveals._
 
 A ten-chapter noir adventure that runs in the browser. Wren Calloway, once
 the police's sound expert, wears a heron mask and listens for what a city
-tried to forget. Built by **Team JnU_Noobs** on the **Decodify** starter for the
-Decode December 2026 online preliminary hackathon (Team ID `DD-2026-FB41B345`).
+tried to forget.
 
 The hero, the villains, the city of Graven, the story, artwork, music and sound
 are original. The game contains no DC Comics characters, places, logos, artwork
 or audio, and is not affiliated with or endorsed by DC. Only the title uses the
 word "Gotham".
-
-**About the two names.** The hackathon rules (R1 in
-`docs/Decodify_Problem_Statement.pdf`) require "Decodify" to stay on the title
-screen, in the browser tab, in this heading and in `package.json`, and forbid
-renaming the game away from it. PREDATOR: ECHOES OF GOTHAM is therefore the
-story's title and Decodify stays the project's name in all four places.
-`npm run check` fails if either is missing.
 
 ## Play it locally
 
@@ -48,7 +40,7 @@ Then open the address it prints, normally http://localhost:5173.
 | Restart the chapter                     | `R`                      | In the pause menu |
 | Mute                                    | `M`                      | Sound button      |
 
-On the chapter map, **`U` unlocks every chapter** (for judges and testers) and
+On the chapter map, **`U` unlocks every chapter** (for testers) and
 `G` starts a Night Patrol, a street generated on the spot. The `` ` `` key opens
 the live physics panel during play.
 
@@ -111,16 +103,16 @@ step fails until Pages is switched on in the repository settings.
 
 ## Scripts
 
-| Command            | What it does                                                            |
-| ------------------ | ----------------------------------------------------------------------- |
-| `npm run dev`      | Development server                                                      |
-| `npm run build`    | Type-check and build to `dist/`                                         |
-| `npm run preview`  | Serve the build                                                         |
-| `npm run validate` | Check all ten levels, their signals, puzzles and script                 |
-| `npm run lint`     | ESLint, then a formatting check                                         |
-| `npm test`         | Unit tests                                                              |
-| `npm run test:e2e` | Browser tests, including a bot that plays every chapter                 |
-| `npm run check`    | Naming rule, secret scan, lint, validate, type-check, unit tests, build |
+| Command            | What it does                                                                 |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `npm run dev`      | Development server                                                           |
+| `npm run build`    | Type-check and build to `dist/`                                              |
+| `npm run preview`  | Serve the build                                                              |
+| `npm run validate` | Check all ten levels, their signals, puzzles and script                      |
+| `npm run lint`     | ESLint, then a formatting check                                              |
+| `npm test`         | Unit tests                                                                   |
+| `npm run test:e2e` | Browser tests, including a bot that plays every chapter                      |
+| `npm run check`    | Project identity, secret scan, lint, validate, type-check, unit tests, build |
 
 What was tested, and how, is in [`TESTING.md`](TESTING.md). How the code is laid
 out, and how to add a level, is in [`docs/GAME.md`](docs/GAME.md).
@@ -137,19 +129,18 @@ those values into the public JavaScript.
 
 ## Credits
 
-- **Team JnU_Noobs:** Sarkar Sadman Ragib Mugdho, Md. Anisur Rahman Zihad,
+- **Created by:** Sarkar Sadman Ragib Mugdho, Md. Anisur Rahman Zihad,
   Joyanonda Gosh, Md. Arifur Rahman
 - **Art:** drawn in code (`src/core/`, `src/ui/portraits.ts`)
 - **Music:** an original score in three pieces, _The Night Remembers_ (menus and
   story), _What the Walls Heard_ (chapters) and _Full Volume_ (bosses). It was
-  made for this game with Claude, an AI assistant, working for Team JnU_Noobs.
-  The notes and every instrument are code, in
+  made for this game with Claude, an AI assistant. The notes and every
+  instrument are code, in
   [`docs/music/compose_theme.py`](docs/music/compose_theme.py). It uses no
   samples, no existing recordings and no one else's composition, so no
-  third-party licence or attribution applies. It is self-made material under the
-  hackathon rules. The team has not chosen an open licence for it; add a
-  `LICENSE` file if you want others to reuse it.
+  third-party licence or attribution applies. No open licence has been chosen
+  for it; add a `LICENSE` file if you want others to reuse it.
 - **Sound effects and ambience:** synthesised in code (`src/core/audio.ts`)
 - **Typefaces:** League Gothic and Spectral, bundled under the SIL Open Font
   License; licence texts are in `src/assets/fonts/`
-- **Engine:** Phaser 3 (MIT). **Starter:** Decodify
+- **Engine:** Phaser 3 (MIT).

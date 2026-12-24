@@ -1,4 +1,5 @@
 import { SETTINGS_KEY } from '@/config/game';
+import { adoptLegacy } from '@/systems/legacyStorage';
 import { clamp } from '@/utils/math';
 
 /** Player preferences. Stored apart from progress so New Game never touches them. */
@@ -13,6 +14,7 @@ class Settings {
   constructor() {
     try {
       if (typeof localStorage === 'undefined') return;
+      adoptLegacy(localStorage, SETTINGS_KEY);
       const raw: unknown = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? 'null');
       if (typeof raw !== 'object' || raw === null) return;
       const s = raw as Record<string, unknown>;

@@ -1,3 +1,4 @@
+import { adoptLegacy } from '@/systems/legacyStorage';
 import { TUNING_KEY } from './game';
 
 /**
@@ -7,7 +8,7 @@ import { TUNING_KEY } from './game';
  * object live, and the values are persisted to localStorage. Physics reads
  * them every frame, so changes are instant — no reload.
  *
- * See docs/starter/TUNING.md for what each knob does and how to tune it.
+ * See "Tuning" in docs/GAME.md.
  */
 export const TUNING = {
   /** Downward acceleration, px/s². Arcade physics world gravity. */
@@ -100,6 +101,7 @@ const DEFAULTS: Record<TuningKey, number> = { ...TUNING };
 export function loadTuningOverrides(): void {
   try {
     if (typeof localStorage === 'undefined') return;
+    adoptLegacy(localStorage, TUNING_KEY);
     const raw = localStorage.getItem(TUNING_KEY);
     if (!raw) return;
     const stored = JSON.parse(raw) as Partial<Record<TuningKey, number>>;

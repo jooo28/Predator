@@ -40,7 +40,7 @@ async function serve(page: Page, body: Buffer): Promise<void> {
 }
 
 const use = (page: Page) =>
-  page.evaluate(() => window.__DECODIFY__!.registry.get('sound').useSoundtrack('test-track.wav'));
+  page.evaluate(() => window.__PREDATOR__!.registry.get('sound').useSoundtrack('test-track.wav'));
 interface Playing {
   position: number;
   playing: boolean;
@@ -49,7 +49,7 @@ interface Playing {
   level: number;
 }
 const state = (page: Page): Promise<Playing | null> =>
-  page.evaluate(() => window.__DECODIFY__!.registry.get('sound').soundtrackState);
+  page.evaluate(() => window.__PREDATOR__!.registry.get('sound').soundtrackState);
 const peak = (page: Page, ms = 600): Promise<number> =>
   page.evaluate((t) => (window as any).peak(t), ms);
 
@@ -184,13 +184,13 @@ test('the shipped score: each scene has its piece, and each piece keeps its plac
 
   await startChapter(page, 'ch07');
   await piece('exploration');
-  await page.evaluate(() => (window.__DECODIFY__!.scene.getScene('Game') as any).beginBoss());
+  await page.evaluate(() => (window.__PREDATOR__!.scene.getScene('Game') as any).beginBoss());
   const explored = await page.evaluate(() => {
-    const s = window.__DECODIFY__!.registry.get('sound').soundtrack;
+    const s = window.__PREDATOR__!.registry.get('sound').soundtrack;
     return Math.max(...s.places.values());
   });
   await piece('boss');
-  await page.evaluate(() => (window.__DECODIFY__!.scene.getScene('Game') as any).endBoss());
+  await page.evaluate(() => (window.__PREDATOR__!.scene.getScene('Game') as any).endBoss());
   await expect.poll(async () => (await state(page))?.url).toContain('/exploration-');
   await expect.poll(async () => (await state(page))!.position).toBeGreaterThan(0.5);
 

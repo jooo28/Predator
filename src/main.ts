@@ -50,11 +50,11 @@ const game = new Phaser.Game({
 declare global {
   interface Window {
     /** Exposed for Playwright and for poking at the game in devtools. */
-    __DECODIFY__?: Phaser.Game;
+    __PREDATOR__?: Phaser.Game;
   }
 }
 
-window.__DECODIFY__ = game;
+window.__PREDATOR__ = game;
 // Lets the browser tests hear what is playing.
 game.registry.set('sound', sfx);
 

@@ -73,7 +73,7 @@ export class LevelSelectScene extends Phaser.Scene {
       onKey: (event) => {
         if (event.repeat) return false;
         if (event.code === 'KeyU') {
-          // Judges and testers: open every chapter at once.
+          // For testers: open every chapter at once.
           save.unlockAll(CAMPAIGN.map((level) => level.id));
           sfx.play('complete');
           this.draw();

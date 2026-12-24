@@ -3,6 +3,8 @@ import { click, listen, openTitle } from './helpers';
 
 /** Listens to what actually reaches the speakers. */
 test('sound waits for a gesture, then obeys each volume on its own', async ({ page }) => {
+  // No lightning in this mode, so random thunder can neither break a silence nor pass for a click.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await listen(page);
   const peak = (ms = 2000): Promise<number> => page.evaluate((t) => (window as any).peak(t), ms);
   const volumes = async (music: number, effects: number) => {

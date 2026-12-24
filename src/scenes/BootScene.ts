@@ -16,9 +16,6 @@ import { settings } from '@/systems/Settings';
 import { button, confirmDialog, h, mountScreen } from '@/ui/dom';
 import { openControls, openSettings } from '@/ui/panels';
 
-/** The hackathon starter this game was built from. Shown on the title screen. */
-const CREDIT = 'Built on DECODIFY for Decode December 2026';
-
 /** Loads fonts, draws every texture, then hands over to the title. */
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -81,8 +78,6 @@ export class TitleScene extends Phaser.Scene {
       h(
         'div',
         { class: 'title-lock' },
-        // Hackathon rule R1: this name must stay on the title screen.
-        h('p', { class: 'title-mark' }, 'DECODIFY'),
         h(
           'h1',
           null,
@@ -125,7 +120,6 @@ export class TitleScene extends Phaser.Scene {
             finished ? 'Story complete' : `Chapter ${chapterOf(current)} in progress`,
           ),
       ),
-      h('p', { class: 'title-credit' }, CREDIT),
     );
 
     mountScreen(this, root);

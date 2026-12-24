@@ -10,7 +10,7 @@ import type { Page } from '@playwright/test';
  */
 export function installBot(): void {
   const w = window as any;
-  const game = w.__DECODIFY__;
+  const game = w.__PREDATOR__;
   const T = 32;
   const DT = 1000 / 60;
   game.loop.stop();

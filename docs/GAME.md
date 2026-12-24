@@ -57,12 +57,18 @@ short radio lines (`.say(...)`) in the level files.
 
 Progress is in `localStorage` under `predator.save.v1`, settings separately
 under their own key. Every field is checked when it is read, so a damaged save
-falls back to whatever is still good.
+falls back to whatever is still good. Data stored under older key names is moved
+to these on first load (`src/systems/legacyStorage.ts`).
+
+## Tuning
+
+Every number that decides how movement feels is in `src/config/physics.ts`. While
+playing, the `` ` `` key opens a panel that changes them live and remembers them
+in this browser.
 
 ## Your own images and sound
 
-The game ships no image or sound files: pictures are drawn in `src/core/` and
-audio is synthesised in `src/core/audio.ts`. The recorded score is described in
+Pictures are drawn in `src/core/` and sound effects are synthesised in `src/core/audio.ts`. The recorded score is described in
 `src/assets/soundtrack/README.md`. To add a file, put it in
 `public/`, for example `public/art/name.png`, and load it in `BootScene` as
 `art/name.png`. Only add work you made or are licensed to redistribute.

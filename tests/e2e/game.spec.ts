@@ -25,7 +25,7 @@ const seed = (page: Page, value: unknown) =>
     [SAVE, typeof value === 'string' ? value : JSON.stringify(value)] as const,
   );
 const game = <T>(page: Page, fn: (scene: any) => T): Promise<T> =>
-  page.evaluate(`(${fn.toString()})(window.__DECODIFY__.scene.getScene('Game'))`) as Promise<T>;
+  page.evaluate(`(${fn.toString()})(window.__PREDATOR__.scene.getScene('Game'))`) as Promise<T>;
 
 let errors: string[];
 test.beforeEach(({ page }) => {
@@ -44,13 +44,11 @@ test('a new game runs from the title through the story into chapter 1, without l
     if (!r.url().startsWith(baseURL!) && !/^(data|blob):/.test(r.url())) away.push(r.url());
   });
   await openTitle(page);
-  await expect(page).toHaveTitle('PREDATOR: ECHOES OF GOTHAM | Decodify');
+  await expect(page).toHaveTitle('PREDATOR: ECHOES OF GOTHAM');
   await expect(page.locator('h1')).toHaveText(/PREDATOR: ECHOES OF GOTHAM$/);
-  await expect(page.locator('.title-mark')).toHaveText('DECODIFY');
-  await expect(page.locator('.title-mark')).toBeInViewport();
+  await expect(page.locator('h1')).toBeInViewport();
   await expect(page.locator('.title-tag')).toHaveText('THE NIGHT REMEMBERS. THE DARKNESS REVEALS.');
   await expect(page.locator('.title')).toContainText('THE NIGHT REMEMBERS. THE DARKNESS REVEALS.');
-  await expect(page.locator('.title')).toContainText('DECODIFY');
   await expect(page.locator('[data-id="continue"]')).toHaveCount(0);
   await click(page, 'start');
   await page.locator('.line').first().waitFor();
@@ -193,7 +191,7 @@ test('losing all health offers a way back', async ({ page }) => {
   await page.evaluate(installBot);
   // Five falls, stepping the clock through each respawn.
   await page.evaluate(() => {
-    const scene = window.__DECODIFY__!.scene;
+    const scene = window.__PREDATOR__!.scene;
     for (let fall = 0; fall < 5; fall++) {
       (scene.getScene('Game') as any).killPlayer();
       for (let i = 0; i < 90; i++) (window as any).bot.raw();
@@ -313,3 +311,31 @@ for (const [name, viewport] of [
     });
   });
 }
+
+test('progress and mute stored under the old key names carry over', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem(
+      'decodify.save.v1',
+      JSON.stringify({
+        version: 1,
+        started: true,
+        current: 'ch03',
+        unlocked: ['ch01', 'ch02', 'ch03'],
+      }),
+    );
+    localStorage.setItem('decodify.muted.v1', '1');
+  });
+  await openTitle(page);
+  await expect(page.locator('.title')).toContainText('Chapter 3 in progress');
+  await click(page, 'settings');
+  await expect(page.locator('#set-music')).toHaveValue('0');
+  await click(page, 'done');
+  expect(await page.evaluate(() => Object.keys(localStorage).sort())).toEqual([
+    'predator.save.v1',
+    'predator.settings.v1',
+  ]);
+  await page.reload();
+  await expect(page.locator('.title')).toContainText('Chapter 3 in progress');
+});

@@ -1,4 +1,5 @@
 import { SAVE_KEY } from '@/config/game';
+import { adoptLegacy } from '@/systems/legacyStorage';
 import { bestRank } from '@/utils/rank';
 import type { ProgressSnapshot, SavedRun } from '@/systems/GameState';
 import type { Rank } from '@/types';
@@ -80,6 +81,7 @@ export class SaveManager {
   private load(): SaveData {
     if (!this.storage) return defaultSave();
     try {
+      adoptLegacy(this.storage, SAVE_KEY);
       const raw = this.storage.getItem(SAVE_KEY);
       if (!raw) return defaultSave();
       return this.sanitize(JSON.parse(raw) as unknown);
@@ -176,7 +178,7 @@ export class SaveManager {
     this.persist();
   }
 
-  /** Unlock every provided level id (used by the Level Select judge shortcut). */
+  /** Unlock every provided level id (used by the chapter map's `U` shortcut). */
   unlockAll(levelIds: string[]): void {
     let changed = false;
     for (const id of levelIds) {

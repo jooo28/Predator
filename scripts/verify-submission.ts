@@ -1,8 +1,8 @@
 /**
- * Pre-submission verification script (`npm run check`).
+ * Project check (`npm run check`).
  *
- * Checks the "Keep the name: Decodify" rule, warns on leaked keys or `.env.local`,
- * and runs validate -> typecheck -> test -> build in order.
+ * Confirms the game's identity, warns about leaked keys or `.env.local`, then
+ * runs lint, validate, typecheck, test and build in order.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -14,37 +14,34 @@ function readText(relPath: string): string {
   return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
 }
 
+const TITLE = 'PREDATOR: ECHOES OF GOTHAM';
+const PACKAGE_NAME = 'predator-echoes-of-gotham';
+
+/** The same name must appear everywhere the public sees one. */
 function checkIdentity(): string[] {
   const errors: string[] = [];
+  const expectSame = (where: string, found: string | undefined, wanted: string) => {
+    if (found !== wanted) errors.push(`${where} is "${found ?? 'missing'}", expected "${wanted}".`);
+  };
 
   const pkg = JSON.parse(readText('package.json')) as { name?: string };
-  if (!pkg.name || !pkg.name.toLowerCase().includes('decodify')) {
-    errors.push('package.json "name" must keep "decodify".');
-  }
+  const lock = JSON.parse(readText('package-lock.json')) as {
+    name?: string;
+    packages?: Record<string, { name?: string }>;
+  };
+  expectSame('package.json "name"', pkg.name, PACKAGE_NAME);
+  expectSame('package-lock.json "name"', lock.name, PACKAGE_NAME);
+  expectSame('package-lock.json root package', lock.packages?.['']?.name, PACKAGE_NAME);
+  expectSame(
+    'index.html <title>',
+    /<title>(.*?)<\/title>/is.exec(readText('index.html'))?.[1],
+    TITLE,
+  );
+  expectSame('README.md heading', /^# (.*)$/m.exec(readText('README.md'))?.[1].trim(), TITLE);
 
-  const indexHtml = readText('index.html');
-  const titleMatch = /<title>(.*?)<\/title>/is.exec(indexHtml);
-  if (!titleMatch || !titleMatch[1].toLowerCase().includes('decodify')) {
-    errors.push('index.html <title> must keep "Decodify".');
-  }
-
-  const readme = readText('README.md');
-  const firstHeading = readme.split(/\r?\n/).find((line) => line.trim().startsWith('#'));
-  if (!firstHeading || !firstHeading.toLowerCase().includes('decodify')) {
-    errors.push('README.md top heading must keep "Decodify".');
-  }
-
-  const bootScene = readText('src/scenes/BootScene.ts');
-  if (!bootScene.includes('DECODIFY')) {
-    errors.push('src/scenes/BootScene.ts TitleScene must keep "DECODIFY".');
-  }
-
-  // The game's own title sits beside the starter's name everywhere.
-  const title = /predator:? echoes of gotham/i;
-  if (!title.test(titleMatch?.[1] ?? ''))
-    errors.push('index.html <title> must keep the game title.');
-  if (!title.test(firstHeading ?? '')) errors.push('README.md heading must keep the game title.');
-
+  const game = readText('src/config/game.ts');
+  const part = (name: string) => new RegExp(`\\b${name}: '([^']*)'`).exec(game)?.[1];
+  expectSame('The title screen', `${part('TITLE')}: ${part('SUBTITLE')}`, TITLE);
   return errors;
 }
 
@@ -86,14 +83,14 @@ function runNpmScript(script: string): void {
 
 const identityErrors = checkIdentity();
 if (identityErrors.length > 0) {
-  console.error('[FAIL] Decodify naming rule check failed:');
+  console.error('[FAIL] Project identity check failed:');
   for (const err of identityErrors) console.error(`  - ${err}`);
   process.exit(1);
 }
-console.log('[PASS] Identity check passed ("Decodify" preserved).');
+console.log(`[PASS] Identity check passed (${TITLE}).`);
 
 if (fs.existsSync(path.join(ROOT, '.env.local'))) {
-  console.warn('[WARN] .env.local exists locally. Do not include secrets in your submission.');
+  console.warn('[WARN] .env.local exists locally. Never commit or share it.');
 }
 
 const secretHits = scanForSecrets(path.join(ROOT, 'src'));
@@ -107,4 +104,4 @@ for (const script of ['lint', 'validate', 'typecheck', 'test', 'build']) {
   runNpmScript(script);
 }
 
-console.log('\n[PASS] All submission checks passed.');
+console.log('\n[PASS] All project checks passed.');

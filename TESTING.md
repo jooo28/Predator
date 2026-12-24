@@ -24,9 +24,9 @@ such as a Vercel preview, set `BASE_URL`. To use a Chrome you already have, set
 
 ## What is covered
 
-**`npm run check`**: the Decodify naming rule, a scan for keys in `src/`, lint, level
+**`npm run check`**: the game's name, a scan for keys in `src/`, lint, level
 validation (map shape, object names, signals, puzzles, evidence count,
-reachable exits, complete script), type-check, 56 unit tests and the build.
+reachable exits, complete script), type-check, 61 unit tests and the build.
 
 **A bot plays every chapter** (`tests/e2e/chapters.spec.ts`). It presses real
 keys, steps the real game and reads positions. It has no invulnerability: any
@@ -42,7 +42,7 @@ unlocks only the next, and that progress survives a refresh.
 no request leaves the site; a lamp saves and Continue returns to it after a
 refresh; New Game asks first; broken, wrong-shaped and future saves; locking and
 unlocking; `U` and `G`; result, outro and next chapter; pause, resume and
-restart; game over and retry; separate volumes kept after refresh; both endings.
+restart; game over and retry; data moved from older storage keys; separate volumes kept after refresh; both endings.
 Any console error, failed request or uncaught exception fails the test.
 
 **Screens and touch**: an upright phone (360×740), a sideways phone (780×360)
@@ -51,7 +51,9 @@ title, map, title card, dialogue, briefing and play screens, then the hero is
 walked with the on-screen arrow.
 
 **Sound** (`tests/e2e/sound.spec.ts`): measures the signal reaching the
-speakers. Silent before the first gesture, and each volume works alone.
+speakers. Silent before the first gesture, and each volume works alone. The
+meter runs on the audio thread (`listen` in `tests/e2e/helpers.ts`), so a busy
+machine cannot make it miss a short click.
 
 **Soundtrack** (`tests/e2e/soundtrack.spec.ts`). With the shipped score: nothing is
 fetched before the first tap, only the piece in use is fetched, menus, chapters
@@ -66,14 +68,16 @@ broken file falls back to the built-in music.
 
 Run in headless Chromium on Linux, 24 December 2026.
 
-| Check                                      | Result                                                                                          |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `npm run check`                            | Passed: naming rule, secret scan, lint, 10 of 10 levels, type-check, 56 of 56 unit tests, build |
-| Browser tests on the production build      | 33 of 33 passed                                                                                 |
-| Whole game in order from one new save      | Passed, including a page refresh after chapter 5                                                |
-| Chapter 9 with four different start delays | 4 of 4 finished                                                                                 |
-| `npm audit`                                | 0 known vulnerabilities                                                                         |
-| JavaScript                                 | 390 kB gzipped, 318 kB of it the Phaser engine in its own cached file                           |
+| Check                                                                       | Result                                                                                               |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm run check`                                                             | Passed: project identity, secret scan, lint, 10 of 10 levels, type-check, 61 of 61 unit tests, build |
+| Browser tests on the production build                                       | 34 of 34 passed                                                                                      |
+| Whole game in order from one new save                                       | Passed, including a page refresh after chapter 5                                                     |
+| Chapter 9 with four different start delays                                  | 4 of 4 finished                                                                                      |
+| Every chapter with a slowed start (CPU slowed 6 times, 5 start delays each) | 50 of 50 finished                                                                                    |
+| Chapter 3 with the guards starting at 18 points of their beat               | 18 of 18 finished at full health                                                                     |
+| `npm audit`                                                                 | 0 known vulnerabilities                                                                              |
+| JavaScript                                                                  | 390 kB gzipped, 318 kB of it the Phaser engine in its own cached file                                |
 
 Bot results, all with 3 of 3 evidence:
 
@@ -85,10 +89,10 @@ Bot results, all with 3 of 3 evidence:
 | 4       | 32 s      | 5                  |
 | 5       | 28 s      | 5                  |
 | 6       | 46 s      | 4                  |
-| 7       | 32 s      | 5                  |
+| 7       | 32 s      | 4                  |
 | 8       | 26 s      | 5                  |
-| 9       | 30 s      | 4                  |
-| 10      | 91 s      | 4                  |
+| 9       | 30 s      | 5                  |
+| 10      | 97 s      | 3                  |
 
 The score was measured, not heard: no clipping, in key, melody above its
 accompaniment in every section on a small-speaker measure, and the joins checked

@@ -7,7 +7,7 @@
  * VITE_ variables are compiled into the public bundle. Never put a real key in
  * one on a deployed site; point VITE_AI_BASE_URL at a server that holds it.
  *
- * Rules for the optional AI track (see docs/starter/AI.md):
+ * Rules for the optional AI lines (set-up is in README.md):
  *   1. read the endpoint and key from env, never hardcode them;
  *   2. always keep a non-AI fallback;
  *   3. never await a model call inside the game loop.
