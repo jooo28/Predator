@@ -29,13 +29,13 @@ Then open the address it prints, normally http://localhost:5173.
 
 | Action                                  | Keyboard                 | Touch             |
 | --------------------------------------- | ------------------------ | ----------------- |
-| Move                                    | `A` `D` or `←` `→`       | Arrows            |
-| Jump, and again in the air              | `Space`, `W`, `Z` or `↑` | Jump              |
+| Move                                    | `A` `D` or `â†` `â†’`       | Arrows            |
+| Jump, and again in the air              | `Space`, `W`, `Z` or `â†‘` | Jump              |
 | Lunge through enemies, boards and beams | `Shift`, `X` or `K`      | Lunge             |
 | Throw a quill                           | `J`, `F` or `C`          | Quill             |
 | Grapple, use, solve                     | `E` or `L`               | Use               |
 | Echo sense (detective mode)             | `Q` or `I`               | Sense             |
-| Drop through a ledge                    | `S` or `↓`               | Drop              |
+| Drop through a ledge                    | `S` or `â†“`               | Drop              |
 | Pause                                   | `Esc` or `P`             | Pause button      |
 | Restart the chapter                     | `R`                      | In the pause menu |
 | Mute                                    | `M`                      | Sound button      |
@@ -128,9 +128,6 @@ gateway, Odile's hints and Night Patrol streets can be written by a model. Copy
 those values into the public JavaScript.
 
 ## Credits
-
-- **Created by:** Sarkar Sadman Ragib Mugdho, Md. Anisur Rahman Zihad,
-  Joyanonda Gosh, Md. Arifur Rahman
 - **Art:** drawn in code (`src/core/`, `src/ui/portraits.ts`)
 - **Music:** an original score in three pieces, _The Night Remembers_ (menus and
   story), _What the Walls Heard_ (chapters) and _Full Volume_ (bosses). It was
