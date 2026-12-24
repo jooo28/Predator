@@ -4,8 +4,8 @@ _The night remembers. The darkness reveals._
 
 A ten-chapter noir adventure that runs in the browser. Wren Calloway, once
 the police's sound expert, wears a heron mask and listens for what a city
-tried to forget. Built by **Team JnU_Noobs** on the **Decodify** starter for the
-Decode December 2026 online preliminary hackathon (Team ID `DD-2026-FB41B345`).
+tried to forget. Built on the **Decodify** starter for the
+Decode December 2026 online preliminary hackathon.
 
 The hero, the villains, the city of Graven, the story, artwork, music and sound
 are original. The game contains no DC Comics characters, places, logos, artwork
@@ -136,9 +136,6 @@ gateway, Odile's hints and Night Patrol streets can be written by a model. Copy
 those values into the public JavaScript.
 
 ## Credits
-
-- **Team JnU_Noobs:** Sarkar Sadman Ragib Mugdho, Md. Anisur Rahman Zihad,
-  Joyanonda Gosh, Md. Arifur Rahman
 - **Art:** drawn in code (`src/core/`, `src/ui/portraits.ts`)
 - **Music:** an original score in three pieces, _The Night Remembers_ (menus and
   story), _What the Walls Heard_ (chapters) and _Full Volume_ (bosses). It was
