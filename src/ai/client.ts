@@ -1,0 +1,135 @@
+/**
+ * Optional client for FreeLLMAPI or any OpenAI-compatible `/v1` gateway.
+ *
+ * Off unless VITE_AI_BASE_URL is set: without it no request is ever made, and
+ * the game uses its own written lines and its own level generator.
+ *
+ * VITE_ variables are compiled into the public bundle. Never put a real key in
+ * one on a deployed site; point VITE_AI_BASE_URL at a server that holds it.
+ *
+ * Rules for the optional AI track (see docs/starter/AI.md):
+ *   1. read the endpoint and key from env, never hardcode them;
+ *   2. always keep a non-AI fallback;
+ *   3. never await a model call inside the game loop.
+ */
+
+const DEFAULT_MODEL = 'auto';
+const REQUEST_TIMEOUT_MS = 25_000;
+
+export interface AiConfig {
+  baseUrl: string;
+  apiKey: string;
+  model: string;
+}
+
+export interface AskOptions {
+  /** Extra system instructions prepended to the prompt. */
+  system?: string;
+  temperature?: number;
+}
+
+interface ChatMessage {
+  role: 'system' | 'user' | 'assistant';
+  content: string;
+}
+
+interface ChatCompletion {
+  choices?: Array<{ message?: { content?: string } }>;
+}
+
+function env(key: string): string | undefined {
+  const value: unknown = import.meta.env?.[key];
+  return typeof value === 'string' && value.length > 0 ? value : undefined;
+}
+
+export function aiConfig(): AiConfig {
+  return {
+    baseUrl: env('VITE_AI_BASE_URL') ?? '',
+    apiKey: env('VITE_AI_API_KEY') ?? '',
+    model: env('VITE_AI_MODEL') ?? DEFAULT_MODEL,
+  };
+}
+
+/**
+ * Ask the gateway for plain text. Returns `null` for every failure (offline,
+ * CORS, timeout, bad status, empty reply) so callers can fall back silently.
+ */
+export async function ask(prompt: string, options: AskOptions = {}): Promise<string | null> {
+  const { baseUrl, apiKey, model } = aiConfig();
+  if (!baseUrl) return null;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  const messages: ChatMessage[] = [];
+  if (options.system) messages.push({ role: 'system', content: options.system });
+  messages.push({ role: 'user', content: prompt });
+
+  try {
+    const response = await fetch(`${baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: options.temperature ?? 0.7,
+      }),
+      signal: controller.signal,
+    });
+
+    if (!response.ok) return null;
+
+    const data = (await response.json()) as ChatCompletion;
+    const text = data.choices?.[0]?.message?.content;
+    return typeof text === 'string' && text.trim() !== '' ? text.trim() : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+/**
+ * Ask for JSON and validate it before returning. A bad or unexpected shape
+ * yields `null`, never a crash and never an unvalidated object.
+ */
+export async function askJson<T>(
+  prompt: string,
+  guard: (value: unknown) => value is T,
+  options: AskOptions = {},
+): Promise<T | null> {
+  const system = [options.system, 'Reply with valid JSON only. No markdown fences, no commentary.']
+    .filter(Boolean)
+    .join('\n');
+
+  const text = await ask(prompt, { ...options, system });
+  if (!text) return null;
+
+  const cleaned = text
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  try {
+    const value: unknown = JSON.parse(cleaned);
+    return guard(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Dialogue helper: turn a plain-text reply into short, non-empty lines. */
+export async function askLines(prompt: string, options: AskOptions = {}): Promise<string[] | null> {
+  const text = await ask(prompt, options);
+  if (!text) return null;
+
+  const lines = text
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^[-*\d.\s]+/, '').trim())
+    .filter(Boolean);
+
+  return lines.length > 0 ? lines : null;
+}

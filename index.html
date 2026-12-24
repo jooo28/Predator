@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05080d" />
+    <meta
+      name="description"
+      content="A noir vigilante adventure in ten chapters. Hunt the city's stolen echoes, from Radio Hill to the Great Bell. Built on Decodify."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305080d'/%3E%3Cpath d='M5 9q7-3 12 2l12 6-13 3q-7 1-8-5z' fill='%238ba0bb'/%3E%3Ccircle cx='15' cy='14' r='3' fill='%23e8b23a'/%3E%3C/svg%3E"
+    />
+    <title>PREDATOR: ECHOES OF GOTHAM | Decodify</title>
+  </head>
+  <body data-mode="menu">
+    <div id="game"></div>
+    <div id="ui"></div>
+    <p id="loading">Tuning in</p>
+    <p id="boot-error" role="alert" hidden></p>
+    <noscript>This game needs JavaScript. Turn it on and reload the page.</noscript>
+    <script type="module">
+      import('./src/main.ts').catch((error) => {
+        document.getElementById('loading')?.remove();
+        const el = document.getElementById('boot-error');
+        el.hidden = false;
+        el.textContent = 'The game could not start. Reload the page to try again.';
+        console.error(error);
+      });
+    </script>
+  </body>
+</html>
